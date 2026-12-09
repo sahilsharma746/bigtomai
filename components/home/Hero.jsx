@@ -1,4 +1,4 @@
-import Link from "next/link";
+import AssistantIntro from "./AssistantIntro";
 import HeroChatDemo from "./HeroChatDemo";
 import { heroBadges, worksWith } from "./content";
 
@@ -17,35 +17,11 @@ function CheckIcon() {
   );
 }
 
-// Hero: headline, CTAs, chat demo with floating badges, "Works with" strip.
+// Hero: assistant intro with CTAs, chat demo with floating badges, "Works with" strip.
 export default function Hero() {
   return (
-    <section className="relative px-4 pt-12 sm:px-6 sm:pt-20">
-      <div className="stagger mx-auto max-w-[980px] text-center">
-        <h1 className="mx-auto text-[clamp(34px,5.2vw,64px)] font-bold leading-[1.05] tracking-[-0.03em] sm:whitespace-nowrap">
-          {"Ask your stations "}
-          <span className="teal-text">anything.</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-[58ch] text-[17px] leading-[1.6] text-ink-2 sm:text-[19px]">
-          Connect QuickBooks and ask about cash, customers, suppliers and margin in plain English. Every number comes
-          from a real query on your own books. Then export it, email it, or call the customer from the answer.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/onboarding"
-            className="lift rounded-full bg-yellow px-7 py-4 text-[16px] font-semibold text-white shadow-[0_14px_34px_rgba(13,148,136,0.35)]"
-          >
-            Start onboarding
-          </Link>
-          <a
-            href="#demo"
-            className="lift rounded-full border-[1.5px] border-rule-2 bg-field px-7 py-4 text-[16px] font-semibold"
-          >
-            Book a demo
-          </a>
-        </div>
-        <p className="eyebrow mt-6">About 15 minutes with QuickBooks to hand</p>
-      </div>
+    <section className="relative px-4 pt-12 sm:px-6 sm:pt-16">
+      <AssistantIntro />
 
       <div className="relative mx-auto mt-14 max-w-[1140px] sm:mt-16">
         {/* Soft glow behind the demo */}
