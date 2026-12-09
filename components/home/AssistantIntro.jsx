@@ -1,4 +1,5 @@
 import TomAvatar from "@/components/avatar/TomAvatar";
+import VoiceCommand from "./VoiceCommand";
 import { introAudio, introLines, scheduleCallUrl } from "./content";
 
 // Top of the page: talking assistant, security line, two buttons.
@@ -30,6 +31,7 @@ export default function AssistantIntro() {
           Schedule a Call
         </a>
       </div>
+      <VoiceCommand scheduleCallUrl={scheduleCallUrl} />
     </div>
   );
 }
