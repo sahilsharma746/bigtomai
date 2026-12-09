@@ -21,7 +21,10 @@ function CheckIcon() {
 export default function Hero() {
   return (
     <section className="relative px-4 pt-8 sm:px-6 sm:pt-10">
-      <AssistantIntro />
+      {/* Fills the first screen (minus header and top padding) so the demo below starts after a scroll. */}
+      <div className="flex min-h-[calc(100svh-7rem)] flex-col justify-center">
+        <AssistantIntro />
+      </div>
 
       <div className="relative mx-auto mt-14 max-w-[1140px] sm:mt-16">
         {/* Soft glow behind the demo */}
