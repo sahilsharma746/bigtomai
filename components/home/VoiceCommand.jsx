@@ -31,7 +31,11 @@ export default function VoiceCommand({ scheduleCallUrl }) {
     } else if (WANTS_CALL.test(said)) {
       setStatus(`"${heard}". Opening the calendar.`);
       // Opening a tab outside a click can be blocked by the browser; then open it here instead.
-      if (!window.open(scheduleCallUrl, "_blank", "noopener")) window.location.assign(scheduleCallUrl);
+      // (No "noopener" flag: with it, window.open always returns null, which looked like "blocked"
+      // and opened the link twice. The opener is cut by hand instead.)
+      const tab = window.open(scheduleCallUrl, "_blank");
+      if (tab) tab.opener = null;
+      else window.location.assign(scheduleCallUrl);
     } else {
       setStatus(`I heard "${heard}". ${HINT}.`);
     }
