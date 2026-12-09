@@ -23,17 +23,6 @@ export const introLines = [
 // Recorded voice for "Hear me" (both lines in one file, in public/). Made with Kokoro (Apache-2.0), voice "Puck".
 export const introAudio = "/avatar/intro.mp3";
 
-// "Check a Demo" popup: one entry per line of business (LOB).
-// `url` is the demo-login link for that LOB's assistant. It must sign the visitor in by itself
-// (e.g. a one-time demo token handled by app.bigtom.ai): never put a username or password here.
-// TODO: replace these placeholders with the client's real LOBs and demo links.
-export const demoLines = [
-  { id: "gas-stations", label: "Gas stations & convenience stores", hint: "Fuel, store sales, suppliers, AR", url: null },
-  { id: "hotels", label: "Hotels & motels", hint: "Occupancy, room revenue, guest payments", url: null },
-  { id: "construction", label: "Construction", hint: "Projects, job costing, subcontractors", url: null },
-  { id: "wholesale", label: "Wholesale distribution", hint: "Orders, inventory, shipments", url: null },
-];
-
 // "Schedule a Call" opens this Calendly page in a new tab.
 // TODO: replace with the client's real Calendly link.
 export const scheduleCallUrl = "https://calendly.com/";

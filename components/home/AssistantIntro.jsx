@@ -1,5 +1,4 @@
 import TomAvatar from "@/components/avatar/TomAvatar";
-import CheckDemo from "./CheckDemo";
 import { introAudio, introLines, scheduleCallUrl } from "./content";
 
 // Top of the page: talking assistant, security line, two buttons.
@@ -15,7 +14,13 @@ export default function AssistantIntro() {
       </p>
 
       <div className="mx-auto mt-8 flex w-full max-w-[260px] flex-col gap-3 [&>*]:text-center">
-        <CheckDemo />
+        {/* Same as the original site's "Book a demo": jumps to the demo request form. */}
+        <a
+          href="#demo"
+          className="lift rounded-full bg-yellow px-7 py-4 text-[16px] font-semibold text-white shadow-[0_14px_34px_rgba(13,148,136,0.35)]"
+        >
+          Check a Demo
+        </a>
         <a
           href={scheduleCallUrl}
           target="_blank"
