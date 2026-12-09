@@ -130,8 +130,8 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
               }
             >
               <span>{text.slice(0, shown[i])}</span>
-              {/* Untyped text keeps its space so the bubble doesn't grow while typing. */}
-              <span className="invisible" aria-hidden>
+              {/* Untyped text shows faintly, so the bubble looks complete and never changes size. */}
+              <span className="opacity-25" aria-hidden>
                 {text.slice(shown[i])}
               </span>
             </p>

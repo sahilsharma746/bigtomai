@@ -15,6 +15,7 @@ export default function VoiceCommand({ scheduleCallUrl }) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
   const [status, setStatus] = useState(HINT);
+  const [callLink, setCallLink] = useState(false); // shown when the browser blocks the new tab
   const recognizer = useRef(null);
 
   useEffect(() => {
@@ -29,13 +30,16 @@ export default function VoiceCommand({ scheduleCallUrl }) {
       document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" });
       history.replaceState(null, "", "#demo");
     } else if (WANTS_CALL.test(said)) {
-      setStatus(`"${heard}". Opening the calendar.`);
-      // Opening a tab outside a click can be blocked by the browser; then open it here instead.
-      // (No "noopener" flag: with it, window.open always returns null, which looked like "blocked"
-      // and opened the link twice. The opener is cut by hand instead.)
+      // Opening a tab outside a click can be blocked; then offer a link instead of leaving the page.
+      // (No "noopener" flag: with it, window.open always returns null even when the tab opened.)
       const tab = window.open(scheduleCallUrl, "_blank");
-      if (tab) tab.opener = null;
-      else window.location.assign(scheduleCallUrl);
+      if (tab) {
+        tab.opener = null;
+        setStatus(`"${heard}". Opening the calendar.`);
+      } else {
+        setStatus(`"${heard}". Your browser blocked the new tab.`);
+        setCallLink(true);
+      }
     } else {
       setStatus(`I heard "${heard}". ${HINT}.`);
     }
@@ -48,7 +52,14 @@ export default function VoiceCommand({ scheduleCallUrl }) {
     rec.lang = "en-US";
     rec.interimResults = false;
     rec.maxAlternatives = 1;
-    rec.onresult = (e) => act(e.results[0][0].transcript.trim());
+    // Act on the first result only: some browsers report the phrase twice, which opened two tabs.
+    let handled = false;
+    rec.onresult = (e) => {
+      if (handled) return;
+      handled = true;
+      rec.abort();
+      act(e.results[0][0].transcript.trim());
+    };
     rec.onerror = (e) =>
       setStatus(
         e.error === "not-allowed" || e.error === "service-not-allowed"
@@ -59,6 +70,7 @@ export default function VoiceCommand({ scheduleCallUrl }) {
       );
     rec.onend = () => setListening(false);
     recognizer.current = rec;
+    setCallLink(false);
     setStatus("Listening…");
     setListening(true);
     rec.start();
@@ -67,7 +79,7 @@ export default function VoiceCommand({ scheduleCallUrl }) {
   if (!supported) return null;
 
   return (
-    <div className="mt-5 flex flex-col items-center gap-2 text-center">
+    <div className="mt-3 flex flex-col items-center gap-1.5 text-center">
       <button
         type="button"
         onClick={listen}
@@ -84,6 +96,14 @@ export default function VoiceCommand({ scheduleCallUrl }) {
       </button>
       <p className="text-[12.5px] text-faded" aria-live="polite">
         {status}
+        {callLink && (
+          <>
+            {" "}
+            <a href={scheduleCallUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-yellow underline">
+              Open the calendar
+            </a>
+          </>
+        )}
       </p>
     </div>
   );

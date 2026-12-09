@@ -14,9 +14,9 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata = {
-  title: "BigTom — ask your stations anything",
+  title: "BigTom — your AI business assistant",
   description:
-    "Onboard your gas stations, connect Google Sheets and QuickBooks, and ask questions of your own data in plain English.",
+    "Connect your data and ask any question about your business. BigTom answers, then exports to PDF or Excel, emails the file, calls or texts.",
 };
 
 // Runs before paint so the saved (or OS) theme is applied without a flash.

@@ -20,7 +20,7 @@ function CheckIcon() {
 // Hero: assistant intro with CTAs, chat demo with floating badges, "Works with" strip.
 export default function Hero() {
   return (
-    <section className="relative px-4 pt-12 sm:px-6 sm:pt-16">
+    <section className="relative px-4 pt-8 sm:px-6 sm:pt-10">
       <AssistantIntro />
 
       <div className="relative mx-auto mt-14 max-w-[1140px] sm:mt-16">

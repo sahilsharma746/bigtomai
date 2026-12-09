@@ -9,12 +9,12 @@ export default function AssistantIntro() {
       <h1 className="sr-only">BigTom, your AI-enabled business assistant</h1>
       <TomAvatar lines={introLines} audio={introAudio} />
 
-      <p className="mx-auto mt-14 max-w-[760px] text-center text-[clamp(20px,2.4vw,28px)] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
+      <p className="mx-auto mt-8 max-w-[760px] text-center text-[clamp(20px,2.4vw,28px)] font-bold leading-[1.3] tracking-[-0.01em] text-ink">
         Your <span className="teal-text">data security</span> is our <span className="teal-text">top priority</span>. Neither
         we nor anyone else sees your data, <span className="teal-text">except you.</span>
       </p>
 
-      <div className="mx-auto mt-8 flex w-full max-w-[260px] flex-col gap-3 [&>*]:text-center">
+      <div className="mx-auto mt-5 flex w-full max-w-[260px] flex-col gap-2.5 [&>*]:text-center">
         {/* Same as the original site's "Book a demo": jumps to the demo request form. */}
         <a
           href="#demo"
