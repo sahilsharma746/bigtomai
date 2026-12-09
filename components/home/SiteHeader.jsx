@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { NavBar, ThemeToggle } from "@/components/ui";
+import MobileMenu from "./MobileMenu";
 import { headerNavLinks } from "./content";
 
-// Sticky top nav.
+// Sticky top nav. Below lg the links move into the hamburger menu.
 export default function SiteHeader() {
   return (
     <NavBar>
@@ -17,9 +18,10 @@ export default function SiteHeader() {
           </a>
         ))}
         <ThemeToggle />
+        <MobileMenu links={headerNavLinks} />
         <Link
           href="/onboarding"
-          className="lift mono rounded-full bg-panel px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--panel-text)]"
+          className="lift mono hidden rounded-full bg-panel px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--panel-text)] sm:inline-block"
         >
           Start onboarding
         </Link>
