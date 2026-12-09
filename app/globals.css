@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   Colours live in CSS variables so light/dark themes can swap them.
+   The @theme block exposes them as Tailwind utilities:
+   bg-sheet, text-ink, border-rule, text-yellow, bg-panel, …
+   (Note: "yellow" is the brand accent and is actually teal.)
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-canopy: var(--canopy);
+  --color-canopy-2: var(--canopy-2);
+  --color-field: var(--field);
+  --color-edge: var(--edge);
+  --color-rule: var(--rule);
+  --color-rule-2: var(--rule-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-faded: var(--faded);
+  --color-yellow: var(--yellow);
+  --color-yellow-wash: var(--yellow-wash);
+  --color-panel: var(--panel);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+}
+
+:root {
+  --sky: #eef3f2;
+  --sky-dot: #d3dfdc;
+  --sheet: #fcfdfd;
+  --canopy: #f1f5f4;
+  --canopy-2: #e5ecea;
+  --field: #fff;
+  --edge: #fff;
+  --rule: #e0e7e5;
+  --rule-2: #cdd8d5;
+  --ink: #1f2a2a;
+  --ink-2: #5d6b69;
+  --faded: #8a9896;
+  --yellow: #0d9488;
+  --yellow-wash: #e2f4f1;
+  --panel: #12201f;
+  --panel-text: #eef6f4;
+  --teal: #67cdd0;
+  --slate: #6b84a3;
+  --shadow: 18, 32, 31;
+  --glow: #0d948829;
+  --ok: #1f8a5b;
+  --ok-wash: #e4f3eb;
+  --warn: #c27c0e;
+  --warn-wash: #f9eed9;
+  --err: #d23f2e;
+  --err-wash: #fbe5e1;
+  --g-gas: #12201f;
+  --g-diesel: #1f7a45;
+  --g-e85: #d99a00;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --sky: #0e1514;
+  --sky-dot: #1b2725;
+  --sheet: #152120;
+  --canopy: #1c2a28;
+  --canopy-2: #253533;
+  --field: #182423;
+  --edge: #1f2d2b;
+  --rule: #263634;
+  --rule-2: #354745;
+  --ink: #e6efed;
+  --ink-2: #9db0ad;
+  --faded: #7a8e8b;
+  --yellow: #14b8a6;
+  --yellow-wash: #11332f;
+  --panel: #1a2c2a;
+  --panel-text: #eef6f4;
+  --shadow: 0, 0, 0;
+  --glow: #14b8a624;
+  --ok: #4cc28a;
+  --ok-wash: #1f3a2e;
+  --warn: #e3a447;
+  --warn-wash: #3d3221;
+  --err: #f07a6b;
+  --err-wash: #44292a;
+  --g-gas: #2f4542;
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--sky);
+  background-image:
+    radial-gradient(1100px 520px at 50% -140px, var(--glow), transparent 70%),
+    radial-gradient(var(--sky-dot) 1px, transparent 1.2px);
+  background-size:
+    100% 100%,
+    18px 18px;
+  background-attachment: fixed;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+/* --font-ui and --font-mono come from next/font in app/layout.jsx */
+.ui {
+  font-family: var(--font-ui), "Helvetica Neue", Arial, sans-serif;
+}
+.cond {
+  font-family: var(--font-ui), sans-serif;
+  letter-spacing: -0.02em;
+}
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-size: 11px;
+}
+.dot {
+  background: var(--yellow);
+  border-radius: 99px;
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+}
+.scroller {
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  overflow-x: auto;
+}
+
+/* Fuel grade chip (see <Grade/>) */
+.grade {
+  min-width: 2.6em;
+  height: 1.9em;
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.02em;
+  background: var(--g);
+  color: #fff;
+  border-radius: 7px;
+  place-items: center;
+  padding: 0 0.5em;
+  font-weight: 700;
+  transition:
+    transform 0.15s,
+    background 0.2s;
+  display: inline-grid;
+}
+.grade[data-off="true"] {
+  color: var(--faded);
+  box-shadow: inset 0 0 0 1.5px var(--rule-2);
+  background: none;
+}
+button:hover > .grade {
+  transform: translateY(-1px);
+}
+
+/* Form input */
+.field {
+  border: 1.5px solid var(--rule-2);
+  background: var(--field);
+  width: 100%;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 15px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.field:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px var(--yellow-wash);
+  outline: none;
+}
+.field[aria-invalid="true"] {
+  border-color: var(--err);
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Animations
+--------------------------------------------------------------------------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes unlock {
+  from { background: #0d948873; }
+  to { background: #0d948829; }
+}
+@keyframes ring {
+  from { box-shadow: 0 0 #0d948859; }
+  to { box-shadow: 0 0 0 14px #0d948800; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.rise {
+  animation: 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both rise;
+}
+.pop {
+  animation: 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both pop;
+}
+.stagger > * {
+  animation: 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both rise;
+}
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 0.1s; }
+.stagger > :nth-child(4) { animation-delay: 0.15s; }
+.stagger > :nth-child(5) { animation-delay: 0.2s; }
+.stagger > :nth-child(6) { animation-delay: 0.25s; }
+.stagger > :nth-child(7) { animation-delay: 0.3s; }
+.stagger > :nth-child(8) { animation-delay: 0.35s; }
+.stagger > :nth-child(n + 9) { animation-delay: 0.4s; }
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, #0d94882e, transparent) var(--canopy-2);
+  background-size: 200% 100%;
+  animation: 1.4s linear infinite shimmer;
+}
+.typing span {
+  background: currentColor;
+  border-radius: 99px;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  animation: 1.2s infinite blink;
+  display: inline-block;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+.grow {
+  transform-origin: 0;
+  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both grow;
+}
+.unlocked {
+  animation: 1.2s ease-out both unlock;
+}
+.ring {
+  animation: 1.4s ease-out infinite ring;
+}
+.float {
+  animation: 5s ease-in-out infinite float;
+}
+
+.lift {
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background 0.18s,
+    border-color 0.18s;
+}
+.lift:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.lift:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Gradient headline text */
+.teal-text {
+  color: transparent;
+  background: linear-gradient(95deg, #0d9488 0%, #14b8a6 45%, #0ea5a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+:root[data-theme="dark"] .teal-text {
+  background-image: linear-gradient(95deg, #2dd4bf 0%, #14b8a6 60%, #5eead4 100%);
+}
