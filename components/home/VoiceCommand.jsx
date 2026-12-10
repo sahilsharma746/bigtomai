@@ -60,15 +60,24 @@ export default function VoiceCommand({ scheduleCallUrl }) {
       rec.abort();
       act(e.results[0][0].transcript.trim());
     };
-    rec.onerror = (e) =>
+    rec.onerror = (e) => {
+      if (e.error === "aborted") return; // stopped on purpose
       setStatus(
         e.error === "not-allowed" || e.error === "service-not-allowed"
           ? "Microphone is blocked. Allow it in your browser to use voice."
           : e.error === "no-speech"
             ? `I didn't hear anything. ${HINT}.`
-            : "Voice isn't working right now. Use the buttons above.",
+            : e.error === "audio-capture"
+              ? "No microphone found. Check that one is connected and not in use."
+              : e.error === "network"
+                ? "This browser can't reach its speech service (Brave and some others block it). Try Chrome, Edge or Safari, or use the buttons above."
+                : `Voice isn't working right now (${e.error}). Use the buttons above.`,
       );
-    rec.onend = () => setListening(false);
+    };
+    rec.onend = () => {
+      setListening(false);
+      setStatus((s) => (s === "Listening…" ? HINT : s)); // ended without hearing or an error
+    };
     recognizer.current = rec;
     setCallLink(false);
     setStatus("Listening…");
