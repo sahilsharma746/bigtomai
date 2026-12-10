@@ -1,33 +1,33 @@
 import AssistantIntro from "./AssistantIntro";
-import HeroChatDemo from "./HeroChatDemo";
-import { heroBadges, worksWith } from "./content";
+// Hidden for now with the chat demo below. Uncomment to bring back.
+// import HeroChatDemo from "./HeroChatDemo";
+// import { heroBadges, worksWith } from "./content";
 
-function CheckIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 12 12">
-      <path
-        d="M2.5 6.2 5 8.6 9.6 3.6"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+// function CheckIcon() {
+//   return (
+//     <svg width="10" height="10" viewBox="0 0 12 12">
+//       <path
+//         d="M2.5 6.2 5 8.6 9.6 3.6"
+//         fill="none"
+//         stroke="#fff"
+//         strokeWidth="2"
+//         strokeLinecap="round"
+//         strokeLinejoin="round"
+//       />
+//     </svg>
+//   );
+// }
 
-// Hero: assistant intro with CTAs, chat demo with floating badges, "Works with" strip.
+// Hero: assistant intro with CTAs. (Chat demo with floating badges and "Works with" strip hidden for now.)
 export default function Hero() {
   return (
     <section className="relative px-4 pt-8 sm:px-6 sm:pt-10">
-      {/* Fills the first screen (minus header and top padding) so the demo below starts after a scroll. */}
+      {/* Fills the first screen (minus header and top padding) so the next section starts after a scroll. */}
       <div className="flex min-h-[calc(100svh-7rem)] flex-col justify-center">
         <AssistantIntro />
       </div>
 
-      <div className="relative mx-auto mt-14 max-w-[1140px] sm:mt-16">
-        {/* Soft glow behind the demo */}
+      {/* <div className="relative mx-auto mt-14 max-w-[1140px] sm:mt-16">
         <div
           className="pointer-events-none absolute inset-x-0 -top-12 bottom-0 rounded-[60px] blur-3xl sm:-inset-x-6"
           style={{ background: "radial-gradient(closest-side, var(--glow), transparent)" }}
@@ -55,7 +55,7 @@ export default function Hero() {
         {worksWith.map((name) => (
           <span key={name}>{name}</span>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

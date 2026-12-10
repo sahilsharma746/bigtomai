@@ -7,7 +7,7 @@ export default function SiteFooter() {
         Prototype. The company, customers and figures shown are invented for demonstration.
       </p>
       <div className="flex gap-4 text-[13px] font-semibold text-ink-2">
-        <a href="#answers">Answers</a>
+        {/* <a href="#answers">Answers</a> (section hidden for now) */}
         <a href="#security">Security</a>
         <a href="#faq">FAQ</a>
         <Link href="/onboarding">Onboarding</Link>
