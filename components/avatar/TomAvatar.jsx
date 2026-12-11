@@ -97,7 +97,7 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, chi
             at the bottom so there's room above the hair. */}
         <div
           className={`absolute inset-[6px] overflow-hidden rounded-full ring-1 ring-rule shadow-[0_14px_34px_rgba(79,70,229,0.25)] ${styles.bob}`}
-          style={{ backgroundColor: "#ceefee" }}
+          style={{ backgroundColor: "#f1f2f7" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

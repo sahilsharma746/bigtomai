@@ -21,9 +21,9 @@ import AssistantIntro from "./AssistantIntro";
 // Hero: assistant intro with CTAs. (Chat demo with floating badges and "Works with" strip hidden for now.)
 export default function Hero() {
   return (
-    <section className="relative px-4 pt-10 sm:px-6 sm:pt-16">
-      {/* Starts right under the nav and fills the first screen, so the next section starts after a scroll. */}
-      <div className="min-h-[calc(100svh-7rem)]">
+    <section className="relative px-4 pt-4 sm:px-6 sm:pt-6">
+      {/* Sits in the middle of the first screen, so the next section starts after a scroll. */}
+      <div className="flex min-h-[calc(100svh-7rem)] flex-col justify-center">
         <AssistantIntro />
       </div>
 
