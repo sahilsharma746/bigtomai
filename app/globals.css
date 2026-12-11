@@ -5,7 +5,7 @@
    Colours live in CSS variables so light/dark themes can swap them.
    The @theme block exposes them as Tailwind utilities:
    bg-sheet, text-ink, border-rule, text-yellow, bg-panel, …
-   (Note: "yellow" is the brand accent and is actually teal.)
+   (Note: "yellow" is the brand accent and is actually indigo, matching DataNChimpu.)
 --------------------------------------------------------------------------- */
 @theme inline {
   --color-sheet: var(--sheet);
@@ -27,64 +27,64 @@
 }
 
 :root {
-  --sky: #eef3f2;
-  --sky-dot: #d3dfdc;
-  --sheet: #fcfdfd;
-  --canopy: #f1f5f4;
-  --canopy-2: #e5ecea;
+  --sky: #f4f5f8;
+  --sky-dot: #dfe2ef;
+  --sheet: #fdfdff;
+  --canopy: #f5f6fc;
+  --canopy-2: #eceef8;
   --field: #fff;
   --edge: #fff;
-  --rule: #e0e7e5;
-  --rule-2: #cdd8d5;
-  --ink: #1f2a2a;
-  --ink-2: #5d6b69;
-  --faded: #8a9896;
-  --yellow: #0d9488;
-  --yellow-wash: #e2f4f1;
-  --panel: #12201f;
-  --panel-text: #eef6f4;
-  --teal: #67cdd0;
+  --rule: #e2e4f3;
+  --rule-2: #cfd3ea;
+  --ink: #1c2148;
+  --ink-2: #565b7a;
+  --faded: #8a8fae;
+  --yellow: #4f46e5;
+  --yellow-wash: #eef0ff;
+  --panel: #13153a;
+  --panel-text: #eef0ff;
+  --teal: #a5b4fc;
   --slate: #6b84a3;
-  --shadow: 18, 32, 31;
-  --glow: #0d948829;
+  --shadow: 28, 33, 72;
+  --glow: #4f46e529;
   --ok: #1f8a5b;
   --ok-wash: #e4f3eb;
   --warn: #c27c0e;
   --warn-wash: #f9eed9;
   --err: #d23f2e;
   --err-wash: #fbe5e1;
-  --g-gas: #12201f;
+  --g-gas: #13153a;
   --g-diesel: #1f7a45;
   --g-e85: #d99a00;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --sky: #0e1514;
-  --sky-dot: #1b2725;
-  --sheet: #152120;
-  --canopy: #1c2a28;
-  --canopy-2: #253533;
-  --field: #182423;
-  --edge: #1f2d2b;
-  --rule: #263634;
-  --rule-2: #354745;
-  --ink: #e6efed;
-  --ink-2: #9db0ad;
-  --faded: #7a8e8b;
-  --yellow: #14b8a6;
-  --yellow-wash: #11332f;
-  --panel: #1a2c2a;
-  --panel-text: #eef6f4;
+  --sky: #0d0f24;
+  --sky-dot: #1c1f3d;
+  --sheet: #14173a;
+  --canopy: #1a1d44;
+  --canopy-2: #23274f;
+  --field: #161a3e;
+  --edge: #1f2350;
+  --rule: #262a55;
+  --rule-2: #353a6a;
+  --ink: #e8eaf8;
+  --ink-2: #a3a8c8;
+  --faded: #7c81a5;
+  --yellow: #818cf8;
+  --yellow-wash: #1e1f4d;
+  --panel: #1c1f4a;
+  --panel-text: #eef0ff;
   --shadow: 0, 0, 0;
-  --glow: #14b8a624;
+  --glow: #818cf824;
   --ok: #4cc28a;
   --ok-wash: #1f3a2e;
   --warn: #e3a447;
   --warn-wash: #3d3221;
   --err: #f07a6b;
   --err-wash: #44292a;
-  --g-gas: #2f4542;
+  --g-gas: #2f3366;
   color-scheme: dark;
 }
 
@@ -225,12 +225,12 @@ button:hover > .grade {
   to { transform: scaleX(1); }
 }
 @keyframes unlock {
-  from { background: #0d948873; }
-  to { background: #0d948829; }
+  from { background: #4f46e573; }
+  to { background: #4f46e529; }
 }
 @keyframes ring {
-  from { box-shadow: 0 0 #0d948859; }
-  to { box-shadow: 0 0 0 14px #0d948800; }
+  from { box-shadow: 0 0 #4f46e559; }
+  to { box-shadow: 0 0 0 14px #4f46e500; }
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
@@ -256,7 +256,7 @@ button:hover > .grade {
 .stagger > :nth-child(n + 9) { animation-delay: 0.4s; }
 
 .shimmer {
-  background: linear-gradient(90deg, transparent, #0d94882e, transparent) var(--canopy-2);
+  background: linear-gradient(90deg, transparent, #4f46e52e, transparent) var(--canopy-2);
   background-size: 200% 100%;
   animation: 1.4s linear infinite shimmer;
 }
@@ -313,10 +313,10 @@ button:hover > .grade {
 /* Gradient headline text */
 .teal-text {
   color: transparent;
-  background: linear-gradient(95deg, #0d9488 0%, #14b8a6 45%, #0ea5a0 100%);
+  background: linear-gradient(95deg, #4f46e5 0%, #1d64b0 50%, #4f46e5 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 :root[data-theme="dark"] .teal-text {
-  background-image: linear-gradient(95deg, #2dd4bf 0%, #14b8a6 60%, #5eead4 100%);
+  background-image: linear-gradient(95deg, #a5b4fc 0%, #818cf8 50%, #93c5fd 100%);
 }

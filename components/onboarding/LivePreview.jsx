@@ -29,7 +29,7 @@ export default function LivePreview({ data }) {
             <li
               className={`rounded-[14px] px-3.5 py-2.5 text-[13.5px] leading-snug ${unlocked ? "unlocked" : ""}`}
               style={{
-                background: unlocked ? "rgba(13,148,136,.16)" : "rgba(255,255,255,.04)",
+                background: unlocked ? "rgba(79,70,229,.16)" : "rgba(255,255,255,.04)",
                 color: unlocked ? "var(--panel-text)" : "rgba(255,255,255,.35)",
               }}
               key={question}

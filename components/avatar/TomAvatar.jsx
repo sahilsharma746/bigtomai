@@ -87,8 +87,8 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, chi
   const speaking = mode === "speaking";
 
   return (
-    <div className="flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-6">
-      <div className="relative aspect-square w-[240px] shrink-0 sm:w-[300px]">
+    <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
+      <div className="relative aspect-square w-[260px] shrink-0 sm:w-[320px] lg:w-[380px]">
         <div
           className={`absolute inset-0 rounded-full border-[3px] border-yellow ${speaking ? styles.ring : "opacity-0"}`}
           aria-hidden
@@ -96,7 +96,7 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, chi
         {/* Circle uses the portrait's own background colour, and the photo sits a bit smaller
             at the bottom so there's room above the hair. */}
         <div
-          className={`absolute inset-[6px] overflow-hidden rounded-full ring-1 ring-rule shadow-[0_14px_34px_rgba(13,148,136,0.25)] ${styles.bob}`}
+          className={`absolute inset-[6px] overflow-hidden rounded-full ring-1 ring-rule shadow-[0_14px_34px_rgba(79,70,229,0.25)] ${styles.bob}`}
           style={{ backgroundColor: "#ceefee" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -126,8 +126,8 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, chi
               key={i}
               className={
                 i === 0
-                  ? "text-[clamp(19px,2.2vw,26px)] font-semibold leading-[1.35] text-ink"
-                  : "mt-3 text-[17px] leading-[1.5] text-ink-2 sm:text-[18px]"
+                  ? "text-[clamp(18px,1.9vw,22px)] font-semibold leading-[1.35] text-ink"
+                  : "mt-3 text-[16px] leading-[1.5] text-ink-2 sm:text-[17px]"
               }
             >
               <span>{text.slice(0, shown[i])}</span>

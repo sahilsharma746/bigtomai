@@ -10,7 +10,7 @@ export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2">
       <span
-        className="grid h-7 w-7 place-items-center rounded-[9px] bg-yellow shadow-[0_4px_12px_rgba(13,148,136,0.35)]"
+        className="grid h-7 w-7 place-items-center rounded-[9px] bg-yellow shadow-[0_4px_12px_rgba(79,70,229,0.35)]"
         aria-hidden
       >
         <svg width="16" height="16" viewBox="0 0 32 32">
@@ -44,7 +44,7 @@ export function NavBar({ children }) {
 export function Btn({ children, kind = "primary", className = "", ...props }) {
   const look =
     kind === "primary"
-      ? "bg-yellow text-white shadow-[0_8px_22px_rgba(13,148,136,0.30)] hover:shadow-[0_12px_28px_rgba(13,148,136,0.40)]"
+      ? "bg-yellow text-white shadow-[0_8px_22px_rgba(79,70,229,0.30)] hover:shadow-[0_12px_28px_rgba(79,70,229,0.40)]"
       : kind === "dark"
         ? "bg-panel text-[var(--panel-text)] hover:brightness-110"
         : "border-[1.5px] border-rule-2 bg-field text-ink hover:border-ink";

@@ -76,7 +76,7 @@ export default function SetupComplete({ data }) {
               event.preventDefault();
               window.location.assign(appLink("/dashboard"));
             }}
-            className="lift rounded-full bg-yellow px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,148,136,0.30)]"
+            className="lift rounded-full bg-yellow px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(79,70,229,0.30)]"
           >
             Go to dashboard
           </a>
