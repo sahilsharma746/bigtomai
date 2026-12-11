@@ -8,7 +8,8 @@ const TYPE_MS = 32; // muted typing speed
 // Assistant portrait with a speech bubble. The lines type out on load (muted);
 // "Hear me" plays the recorded `audio` (all lines in one file) and types in step with it.
 // Browsers block sound until the visitor clicks, so it never auto-plays audio.
-export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
+// `children` go under the bubble, in the same column (left-aligned with "Hear me" on desktop).
+export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, children }) {
   const [shown, setShown] = useState(() => lines.map(() => 0));
   const [mode, setMode] = useState("typing"); // "typing" | "speaking" | "idle"
   const runId = useRef(0);
@@ -86,7 +87,7 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
   const speaking = mode === "speaking";
 
   return (
-    <div className="flex flex-col items-center gap-6 md:flex-row md:items-end md:gap-4">
+    <div className="flex flex-col items-center gap-6 md:flex-row md:items-start md:gap-6">
       <div className="relative aspect-square w-[240px] shrink-0 sm:w-[300px]">
         <div
           className={`absolute inset-0 rounded-full border-[3px] border-yellow ${speaking ? styles.ring : "opacity-0"}`}
@@ -115,9 +116,9 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
         </div>
       </div>
 
-      <div className="w-full max-w-[560px]">
+      <div className="w-full max-w-[720px] md:max-w-none md:flex-1">
         <div
-          className="relative rounded-[26px] border border-rule bg-sheet px-6 py-5 text-left shadow-[0_10px_30px_rgba(var(--shadow),0.07)] md:rounded-bl-[8px]"
+          className="relative rounded-[26px] border border-rule bg-sheet px-7 py-8 text-left sm:px-10 sm:py-12 shadow-[0_10px_30px_rgba(var(--shadow),0.07)] md:rounded-bl-[8px]"
           aria-live="polite"
         >
           {lines.map((text, i) => (
@@ -125,8 +126,8 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
               key={i}
               className={
                 i === 0
-                  ? "text-[clamp(18px,2.1vw,22px)] font-semibold leading-[1.35] text-ink"
-                  : "mt-3 text-[16px] leading-[1.5] text-ink-2"
+                  ? "text-[clamp(19px,2.2vw,26px)] font-semibold leading-[1.35] text-ink"
+                  : "mt-3 text-[17px] leading-[1.5] text-ink-2 sm:text-[18px]"
               }
             >
               <span>{text.slice(0, shown[i])}</span>
@@ -159,6 +160,7 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio }) {
             <span className="text-[12.5px] text-faded">{speaking ? "Speaking…" : "Sound is off until you press play"}</span>
           </div>
         )}
+        {children && <div className="md:pl-2">{children}</div>}
       </div>
     </div>
   );

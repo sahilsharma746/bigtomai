@@ -169,7 +169,7 @@ export default function VoiceCommand({ scheduleCallUrl }) {
   if (!supported) return null;
 
   return (
-    <div className="mt-3 flex flex-col items-center gap-1.5 text-center">
+    <div className="mx-auto mt-3 flex w-full max-w-[540px] flex-col items-center gap-1.5 text-center md:mx-0">
       <button
         type="button"
         onClick={listen}
