@@ -88,7 +88,7 @@ export default function TomAvatar({ lines, photo = "/avatar/tom.jpg", audio, chi
 
   return (
     <div className="flex flex-col items-center gap-6 md:flex-row md:items-center md:gap-8">
-      <div className="relative aspect-square w-[260px] shrink-0 sm:w-[320px] lg:w-[380px]">
+      <div className="relative aspect-square w-[280px] shrink-0 sm:w-[340px] lg:w-[420px]">
         <div
           className={`absolute inset-0 rounded-full border-[3px] border-yellow ${speaking ? styles.ring : "opacity-0"}`}
           aria-hidden
